@@ -48,7 +48,7 @@ flowchart LR
     P1 --> B["Resume bullet<br/>written for this JD"]
 ```
 
-When you correct a fact ("I led it, I didn't build it alone"), the profile changes once and the skills list every resume file that still carries the old wording.
+When you correct a fact ("I led it, I didn't build it alone"), the profile changes once and the skills list every resume file that still carries the old wording. When you answer "no, I haven't done that", it goes on a *confirmed not done* list and is never asked again.
 
 ### 2. The fast path: from JD to resume in one round of questions
 
@@ -73,9 +73,11 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    S[Draft] --> F{Facts match the profile?<br/>roles, dates, numbers}
-    F -->|no| S
-    F -->|yes| N{Numbers pass the four questions?<br/>sample, mean or median, baseline, cost}
+    S[Draft] --> K{check_resume.py<br/>every number in the profile?<br/>no arrows, dashes, semicolons,<br/>placeholders}
+    K -->|fail| S
+    K -->|pass| V{Second reader<br/>fresh subagent sees only<br/>profile + JD + draft}
+    V -->|issues| S
+    V -->|ok| N{Numbers pass the four questions?<br/>sample, mean or median, baseline, cost}
     N -->|"can't answer"| Q[Keep only with a qualifier,<br/>add to questions and interview prep]
     N -->|yes| W
     Q --> W{Style checklist<br/>no arrow chains, bold labels,<br/>semicolon chains, slogans}
@@ -87,6 +89,7 @@ flowchart TD
 
 ## Principles
 
+- **Checks in code, not only in instructions.** `check_resume.py` fails the resume if any number is missing from the profile or a style rule is broken, so a careless model can't slip through. A second reader with fresh context then looks for unsupported claims, missing must-haves and echoed JD wording.
 - **Real over impressive.** Skills may list what you can do today. Projects only describe what you did. Team results are not written as solo work, and numbers need a source.
 - **Ask before giving up.** People forget relevant experience. The skills ask one short batch of questions before calling something a gap.
 - **Numbers that survive an interview.** Technical and research interviewers ask how a number was measured, so the skills ask first: how many samples, mean or median, compared with what, at what cost.
@@ -129,7 +132,8 @@ skills/
   career-discovery/   assessment, transferable skills, random role explorer (Python)
   job-seeker/         JD decoding, job boards
   resume-tailor/      bullet writing, experience mining, market conventions,
-                      Chinese writing style, section catalog, LaTeX templates
+                      Chinese writing style, reviewer brief, section catalog,
+                      LaTeX templates, scripts/check_resume.py
 examples/
   career-profile.example.md   a fictional profile to copy from
 ```

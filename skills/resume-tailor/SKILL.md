@@ -68,6 +68,9 @@ For ❌ gaps: don't hide or fake. Offer 1) a transfer line in the summary or cov
 - Optional: a 1-page **interview cheat sheet** — for each 🔁 item, the 30-second transfer story.
 
 ### 7. Final check（交付前检查）— run every item, every time
+**Script first.** Run `python3 scripts/check_resume.py <resume file> <career-profile.md> [--pdf <resume.pdf>]` (path relative to this skill folder). It fails on any number not in the profile, arrow chains, dashes, Chinese semicolons and leftover placeholders, and warns on bold text; with `--pdf` and `pdftotext` installed it prints the text layer an ATS would read. Fix every failure (or, if a number is a true fact missing from the profile, confirm it and add it to the profile first) and re-run until it exits 0. If you can't run scripts, do these checks by hand.
+**Then a second reader.** Follow `references/reviewer-brief.md`: a fresh subagent that sees only the profile, the JD and the draft, or a separate recruiter-eye pass if subagents aren't available. Fix what it confirms.
+**Then the items below.**
 - Every claim traceable to something the user said, the original resume or the project library. Roles (主导 / 核心成员 / 参与) and numbers match the library.
 - Numbers pass the four questions in `references/experience-mining.md` (sample, mean or median, baseline, cost) and the sanity check (no reduction above 100%, percentages add up). If the profile can't answer them, keep the number only with a scope qualifier ("测试场景下", "约"), add the missing answers to the question batch and to the profile's Interview prep, and never make up the conditions.
 - Style: run the checklist at the end of `references/writing-style-zh.md` (arrows, dashes, semicolons, bold, slogans) on the final text.

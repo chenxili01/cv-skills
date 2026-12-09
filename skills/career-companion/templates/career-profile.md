@@ -54,6 +54,10 @@ Keywords · personality / work style · MBTI or Holland code if they know it · 
 ## Interview prep 面试准备
 For each key project: how the main number was measured (sample, statistic, baseline, cost), the likely follow-up questions, and a 30-second answer in their own words.
 
+## Confirmed not done 没做过
+Things the person has said they have not done. Don't ask again; don't imply them.
+- 
+
 ## Applications 投递记录
 | Date | Company | Role | Resume version | Status | Next step |
 |---|---|---|---|---|---|
