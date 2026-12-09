@@ -1,4 +1,4 @@
-# career-canvas
+# CV Explorer
 
 **经历讲一次，每个岗位都能拿到一份量身定制、经得起追问的简历。**
 
@@ -10,7 +10,7 @@
 
 ```mermaid
 flowchart LR
-    A["career-profile.md<br/>经历档案"] --> C["Claude + career-canvas"]
+    A["career-profile.md<br/>经历档案"] --> C["Claude + CV Explorer"]
     B["JD"] --> C
     C --> D["定制简历<br/>+ 简短的修改说明"]
 ```
@@ -20,8 +20,8 @@ flowchart LR
 **1. 安装**（Claude Code）
 
 ```bash
-git clone https://github.com/chenxili01/career-canvas.git
-cp -R career-canvas/skills/* ~/.claude/skills/
+git clone https://github.com/chenxili01/cv-explorer.git
+cp -R cv-explorer/skills/* ~/.claude/skills/
 ```
 
 用 claude.ai 的话，把 `skills/` 下的四个文件夹分别压缩，作为自定义 skill 全部上传。
