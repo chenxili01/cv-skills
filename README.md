@@ -1,4 +1,4 @@
-# ProvenCV
+# CV Skills
 
 **Tell your story once. Get a tailored, honest resume for every job.**
 
@@ -10,7 +10,7 @@ Four Claude skills for job seekers. Your experience lives in one Markdown file, 
 
 ```mermaid
 flowchart LR
-    A["career-profile.md"] --> C["Claude + ProvenCV"]
+    A["career-profile.md"] --> C["Claude + CV Skills"]
     B["Job description"] --> C
     C --> D["Tailored resume<br/>+ short change log"]
 ```
@@ -20,8 +20,8 @@ flowchart LR
 **1. Install** (Claude Code)
 
 ```bash
-git clone https://github.com/chenxili01/provencv.git
-cp -R provencv/skills/* ~/.claude/skills/
+git clone https://github.com/chenxili01/cv-skills.git
+cp -R cv-skills/skills/* ~/.claude/skills/
 ```
 
 On claude.ai, zip each folder in `skills/` and upload all four as custom skills.
