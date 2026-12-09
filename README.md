@@ -1,153 +1,101 @@
 # career-canvas
 
-**One career profile, a tailored resume for every job.**
+**Tell your story once. Get a tailored, honest resume for every job.**
 
-[中文说明](README.zh-CN.md) · MIT License · Skills for Claude (Claude Code and claude.ai)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Claude Skills](https://img.shields.io/badge/Claude-skills-orange) ![中文 / English](https://img.shields.io/badge/lang-中文%20%2F%20English-green)
 
-career-canvas is a set of four Claude skills for job seekers. You tell your story once. The skills keep it in a single Markdown file, your *career profile*. For every job description you bring, they pick the experiences that matter, ask only about what's missing, and write a one-page resume in your own voice. Every line can be traced back to something you actually did.
+[中文说明](README.zh-CN.md)
 
-The skills grew out of a real, bilingual (Chinese and English) job search across several kinds of roles. Most of the rules here came from mistakes that showed up during that search, and the workflow is tested by giving a fresh Claude session nothing but a profile and a JD.
-
-## What's inside
-
-| Skill | What it does | Use it when |
-|---|---|---|
-| **career-companion** | Entry point. Keeps your profile, runs the fast path from JD to resume, keeps you moving, turns gaps into learning plans | "Here's my profile and a JD", "Where do I start?", coming back to continue |
-| **career-discovery** | Short interest, work-style and values check-in, skills inventory, ranked directions, a random role explorer | "I don't know what job to look for", changing careers |
-| **job-seeker** | Decodes a JD (must-haves, keywords, hidden signals), scores your fit, suggests where to search | "Should I apply?", "Am I qualified?" |
-| **resume-tailor** | Keyword map, experience mining, rewriting, honest polishing, LaTeX templates, a final check before delivery | "Tailor my resume for this job" |
+Four Claude skills for job seekers. Your experience lives in one Markdown file, your *career profile*. Give Claude that file and a job description, and you get a one-page resume written in your voice, where every line traces back to something you actually did.
 
 ```mermaid
 flowchart LR
-    P[("career-profile.md<br/>project library<br/>ability library<br/>style preferences")]
-    U([You]) -->|"profile + JD"| C[career-companion]
-    C <-->|reads and updates| P
-    C -->|"no direction yet"| D[career-discovery]
-    C -->|"parse the JD"| J[job-seeker]
-    C -->|"write the resume"| R[resume-tailor]
-    D --> P
-    J --> R
-    R -->|"resume.tex / .pdf<br/>+ change log"| U
+    A["career-profile.md"] --> C["Claude + career-canvas"]
+    B["Job description"] --> C
+    C --> D["Tailored resume<br/>+ short change log"]
 ```
-
-## How it works
-
-### 1. The profile is the single source of truth
-
-You build the profile once, from old resumes, cover letters or a conversation. It holds facts, not resume wording:
-
-- a **project library**: one entry per experience with context, what *you* did, tools, results, and the agreed way to describe your role
-- an **ability library**: each ability points to the projects that prove it, plus the keywords and synonyms a JD might use
-- your **own words**, **style preferences**, **resume versions**, **interview prep** and **open questions**
-
-```mermaid
-flowchart LR
-    JD["JD keyword<br/>e.g. 'data analysis'"] --> A["Ability library<br/>Data analysis · solid"]
-    A --> P1["Project P2<br/>weekly sales dashboard"]
-    A --> P2["Project P4<br/>..."]
-    P1 --> B["Resume bullet<br/>written for this JD"]
-```
-
-When you correct a fact ("I led it, I didn't build it alone"), the profile changes once and the skills list every resume file that still carries the old wording. When you answer "no, I haven't done that", it goes on a *confirmed not done* list and is never asked again.
-
-### 2. The fast path: from JD to resume in one round of questions
-
-```mermaid
-sequenceDiagram
-    actor You
-    participant CC as career-companion
-    participant RT as resume-tailor
-    You->>CC: career-profile.md + job description
-    CC->>CC: extract must-haves and keywords
-    CC->>CC: match keywords to abilities and projects
-    CC->>You: one batch of at most 5 questions
-    You->>CC: answers
-    CC->>RT: selected projects + answers
-    RT->>RT: draft from the template, in your voice
-    RT->>RT: final check
-    RT->>You: resume + short change log
-    CC->>CC: update profile (answers, versions, applications)
-```
-
-### 3. A final check before anything is delivered
-
-```mermaid
-flowchart TD
-    S[Draft] --> K{check_resume.py<br/>every number in the profile?<br/>no arrows, dashes, semicolons,<br/>placeholders}
-    K -->|fail| S
-    K -->|pass| V{Second reader<br/>fresh subagent sees only<br/>profile + JD + draft}
-    V -->|issues| S
-    V -->|ok| N{Numbers pass the four questions?<br/>sample, mean or median, baseline, cost}
-    N -->|"can't answer"| Q[Keep only with a qualifier,<br/>add to questions and interview prep]
-    N -->|yes| W
-    Q --> W{Style checklist<br/>no arrow chains, bold labels,<br/>semicolon chains, slogans}
-    W -->|no| S
-    W -->|yes| L{Compile and render every page<br/>page count, footer, nothing cut off}
-    L -->|no| S
-    L -->|yes| D[Deliver with change log]
-```
-
-## Principles
-
-- **Checks in code, not only in instructions.** `check_resume.py` fails the resume if any number is missing from the profile or a style rule is broken, so a careless model can't slip through. A second reader with fresh context then looks for unsupported claims, missing must-haves and echoed JD wording.
-- **Real over impressive.** Skills may list what you can do today. Projects only describe what you did. Team results are not written as solo work, and numbers need a source.
-- **Ask before giving up.** People forget relevant experience. The skills ask one short batch of questions before calling something a gap.
-- **Numbers that survive an interview.** Technical and research interviewers ask how a number was measured, so the skills ask first: how many samples, mean or median, compared with what, at what cost.
-- **Your voice, not a chatbot's.** A Chinese writing guide (`writing-style-zh.md`) removes common AI tells: arrow chains, bold labels, semicolon chains, "不是……而是……", buzzwords. English text can go through any humanizer you use.
-- **Your format.** If you keep resumes in LaTeX or Word, the skills edit those files. Two LaTeX templates (Chinese and English, same layout, one page by default, optional second page for a full publication list) are included.
-
-## Install
-
-### Claude Code
-
-Copy the skill folders into your skills directory:
-
-```bash
-git clone https://github.com/chenxili01/career-canvas.git
-cp -R career-canvas/skills/* ~/.claude/skills/        # all projects
-# or: cp -R career-canvas/skills/* .claude/skills/   # this project only
-```
-
-Start a new session and ask, for example: *"Here is my resume, help me build a career profile."*
-
-### claude.ai
-
-Zip each folder under `skills/` and upload it as a custom skill in your settings. Upload all four: career-companion hands work to the other three.
-
-### Requirements for PDF output
-
-The LaTeX templates compile with XeLaTeX (TeX Live or MacTeX) and fall back to free fonts when the preferred ones are missing. Without LaTeX, the skills write plain-text or Markdown resumes.
 
 ## Quick start
 
-1. **Build your profile.** Give Claude your old resumes (any language, any format) and say *"build my career profile"*. Answer the follow-up questions. You get a `career-profile.md`; [examples/career-profile.example.md](examples/career-profile.example.md) shows the shape.
-2. **Bring a job.** *"Here's my career-profile.md and this JD, make a resume."* Answer the one batch of questions.
-3. **Keep the profile current.** Corrections, new projects and interview answers go back into the profile, so the next resume starts from better facts.
+**1. Install** (Claude Code)
 
-## Repository layout
+```bash
+git clone https://github.com/chenxili01/career-canvas.git
+cp -R career-canvas/skills/* ~/.claude/skills/
+```
+
+On claude.ai, zip each folder in `skills/` and upload all four as custom skills.
+
+**2. Build your profile once**
+
+> "Here are my old resumes. Build my career profile."
+
+Answer a few follow-up questions. You get `career-profile.md` ([example](examples/career-profile.example.md)).
+
+**3. Bring a job**
+
+> "Here's my career-profile.md and this JD. Make a resume."
+
+You answer at most one batch of five questions, then get the resume.
+
+## Why it's different
+
+- **Honest by design.** The skills section can list what you can do today. Project bullets only state what you did. Team results stay team results.
+- **Checked by code, not just instructions.** `check_resume.py` rejects any number that isn't in your profile, plus arrow chains, dash chains and leftover placeholders. A fresh-context reviewer then looks for overclaims and missing must-haves.
+- **Numbers that survive interviews.** Before a number goes in, the skills ask four things: how many samples, mean or median, compared with what, at what cost.
+- **Sounds like you.** A detailed Chinese anti-AI writing guide is built in. Bullets give the conclusion and one key number, not a test report.
+- **Your format.** LaTeX templates in Chinese and English share one layout. One page by default, with an optional second page for a full publication list.
+- **Gets better with use.** Corrections, new projects and "I haven't done that" answers go back into the profile, so each resume starts from better facts.
+
+## The four skills
+
+| Skill | Use it for |
+|---|---|
+| **career-companion** | The entry point. Keeps your profile, takes you from JD to resume, keeps you moving |
+| **resume-tailor** | Keyword map, experience mining, rewriting, templates, final check |
+| **job-seeker** | Decoding a JD, scoring fit, where to search |
+| **career-discovery** | Finding a direction: short self-assessment, ranked roles, random role explorer |
+
+<details>
+<summary><b>What happens behind "make a resume"</b></summary>
+
+1. Pull must-haves and keywords from the JD.
+2. Match them to your ability library, then to the projects that prove each ability.
+3. Ask one batch of questions, at most five, about gaps you could fill.
+4. Draft from the template in your voice, following your style preferences.
+5. Final check: `check_resume.py`, then a second reader, then compile and look at every page.
+6. Deliver with a short change log, and update the profile.
+
+</details>
+
+<details>
+<summary><b>Repository layout</b></summary>
 
 ```
 skills/
-  career-companion/   entry point, fast path, profile template, learning plans
-  career-discovery/   assessment, transferable skills, random role explorer (Python)
+  career-companion/   entry point, profile template, learning plans
+  resume-tailor/      writing guides, reviewer brief, LaTeX templates,
+                      scripts/check_resume.py
   job-seeker/         JD decoding, job boards
-  resume-tailor/      bullet writing, experience mining, market conventions,
-                      Chinese writing style, reviewer brief, section catalog,
-                      LaTeX templates, scripts/check_resume.py
+  career-discovery/   assessment, random role explorer
 examples/
-  career-profile.example.md   a fictional profile to copy from
+  career-profile.example.md
 ```
+
+PDF output needs XeLaTeX (TeX Live or MacTeX). Without it, you get plain-text or Markdown resumes.
+
+</details>
 
 ## Contributing
 
-You are welcome to use, fork and improve these skills. Useful contributions:
+Use it, fork it, improve it. The most useful contributions are:
 
-- **Test reports.** Give a fresh session only a profile and a JD, and note every place where the instructions were unclear or forced a guess. That is how most rules here were found.
-- **Market conventions** for countries not covered yet.
-- **Writing-style guides** for other languages, in the format of `writing-style-zh.md`.
-- **Templates** in other layouts or formats.
+- **Test reports.** Give a fresh session only a profile and a JD, and note every instruction that forced a guess.
+- **Market conventions** for more countries.
+- **Writing guides** for more languages.
+- **Templates.**
 
-Open an issue or a pull request. Please don't include real personal data in examples.
+Please keep real personal data out of examples.
 
 ## License
 
